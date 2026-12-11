@@ -5,38 +5,97 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Note to WeChat — 极简排版</title>
 <style>
-:root{--ink:#202020;--muted:#888;--line:#e8e8e8;--paper:#fff;--soft:#f7f7f5}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+:root{--ink:#202020;--muted:#888;--line:#e8e8e8;--paper:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 header{max-width:1200px;margin:auto;padding:28px 24px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
-.brand{font-size:20px;font-weight:650;letter-spacing:-.7px}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:4px 10px}
-main{max-width:1200px;margin:26px auto;padding:0 24px}.intro{margin-bottom:20px}.intro h1{font-size:24px;letter-spacing:-.7px;margin:0 0 4px}.intro p{margin:0;color:var(--muted)}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.toolbar select,.toolbar button{font:inherit;font-size:12px;padding:9px 13px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);cursor:pointer}.toolbar .primary{background:#202020;color:white;border-color:#202020}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}.panelhead{padding:12px 15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-size:12px;font-weight:600}.panelhead span:last-child{font-weight:400;color:var(--muted)}
+.brand{font-size:20px;font-weight:650;letter-spacing:-.7px}
+.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:4px 10px}
+main{max-width:1200px;margin:26px auto;padding:0 24px}
+.intro{margin-bottom:20px}
+.intro h1{font-size:24px;letter-spacing:-.7px;margin:0 0 4px}
+.intro p{margin:0;color:var(--muted)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+.toolbar select,.toolbar button{font:inherit;font-size:12px;padding:9px 13px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);cursor:pointer}
+.toolbar .primary{background:#202020;color:white;border-color:#202020}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}
+.panelhead{padding:12px 15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-size:12px;font-weight:600}
+.panelhead span:last-child{font-weight:400;color:var(--muted)}
 textarea{display:block;width:100%;height:62vh;min-height:360px;resize:vertical;border:0;outline:0;padding:18px;background:white;color:#222;font:12px/1.9 ui-monospace,SFMono-Regular,Consolas,monospace}
-#preview{height:62vh;min-height:360px;overflow:auto;padding:24px 22px;background:#fff;font-size:15px;line-height:1.95}
-#preview h1{font-size:25px;line-height:1.5;margin:0 0 28px;font-weight:700;letter-spacing:-.5px}#preview h2{font-size:20px;line-height:1.55;margin:34px 0 16px}#preview h3{font-size:17px;margin:26px 0 12px}#preview p{margin:0 0 20px}#preview blockquote{margin:22px 0;padding:6px 15px;border-left:3px solid #aaa;color:#777}#preview ul,#preview ol{padding-left:23px;margin:12px 0 22px}#preview li{margin:6px 0}#preview hr{border:0;border-top:1px solid #e5e5e5;margin:30px 0}#preview code{background:#f4f4f4;padding:2px 5px;border-radius:4px;font-size:.9em}#preview a{color:inherit;text-decoration:underline}#preview img{max-width:100%}
-.status{color:var(--muted);font-size:12px;margin:12px 0}.note{font-size:12px;color:var(--muted);margin:18px 0 30px}
+#preview{height:62vh;min-height:360px;overflow:auto;padding:24px 22px;background:#fff;font-size:15px;line-height:1.95;color:#202020}
+
+/* 极简黑白（默认） */
+#preview h1{font-size:25px;line-height:1.5;margin:0 0 28px;font-weight:700;letter-spacing:-.5px}
+#preview h2{font-size:20px;line-height:1.55;margin:34px 0 16px;font-weight:700}
+#preview h3{font-size:17px;margin:26px 0 12px;font-weight:700}
+#preview p{margin:0 0 20px}
+#preview blockquote{margin:22px 0;padding:6px 15px;border-left:3px solid #aaa;color:#777}
+#preview ul,#preview ol{padding-left:23px;margin:12px 0 22px}
+#preview li{margin:6px 0}
+#preview hr{border:0;border-top:1px solid #e5e5e5;margin:30px 0}
+#preview code{background:#f4f4f4;padding:2px 5px;border-radius:4px;font-size:.9em}
+#preview a{color:inherit;text-decoration:underline}
+
+/* 瑞士网格 */
+#preview.swiss{color:#111;letter-spacing:.01em}
+#preview.swiss h1{font-size:28px;letter-spacing:-.8px;margin:0 0 32px}
+#preview.swiss h2{font-size:21px;padding-bottom:8px;border-bottom:1px solid #e5e5e5;margin:38px 0 18px}
+#preview.swiss .swiss-hr{text-align:center;color:#999;letter-spacing:10px;margin:32px 0;font-size:14px}
+
+.status{color:var(--muted);font-size:12px;margin:12px 0}
+.note{font-size:12px;color:var(--muted);margin:18px 0 30px}
 @media(max-width:700px){header{padding:20px 16px}main{padding:0 16px}.grid{grid-template-columns:1fr}textarea,#preview{height:40vh;min-height:280px}.intro h1{font-size:21px}}
 </style>
 </head>
 <body>
-<header><div><div class="brand">Note to WeChat.</div><div style="font-size:12px;color:#888;margin-top:3px">Markdown → 公众号极简排版</div></div><span class="tag">FREE · LOCAL</span></header>
+<header>
+  <div>
+    <div class="brand">Note to WeChat.</div>
+    <div style="font-size:12px;color:#888;margin-top:3px">Markdown → 公众号极简排版</div>
+  </div>
+  <span class="tag">FREE · LOCAL</span>
+</header>
+
 <main>
-<div class="intro"><h1>让笔记，变成一篇好读的文章。</h1><p>粘贴 Obsidian Markdown，实时预览，一键复制到公众号。</p></div>
-<div class="toolbar">
-<select id="theme"><option value="minimal">极简黑白</option><option value="soft">柔和灰调</option></select>
-<button class="primary" id="copyRich">复制排版内容</button><button id="copyHtml">复制 HTML</button><button id="clear">清空</button><button id="sample">恢复示例</button>
-</div>
-<div class="grid">
-<section class="panel"><div class="panelhead"><span>01 / 原始笔记</span><span>Markdown</span></div><textarea id="source" spellcheck="false" placeholder="从 Obsidian 复制笔记，粘贴到这里…"></textarea></section>
-<section class="panel"><div class="panelhead"><span>02 / 排版预览</span><span>公众号样式</span></div><article id="preview"></article></section>
-</div>
-<div id="status" class="status">文章仅在浏览器本地处理，不会上传或保存。支持标题、段落、加粗、列表、引用、分割线、链接，并完整保留 Obsidian 双链与图片语法。</div>
-<div class="note">提示：公众号编辑器对 HTML 粘贴的支持可能因浏览器或版本而异。若富文本复制不生效，可尝试“复制 HTML”后通过兼容的编辑器导入。图片、Callout、脚注和数学公式等 Obsidian 特有内容暂未完整转换。</div>
+  <div class="intro">
+    <h1>让笔记，变成一篇好读的文章。</h1>
+    <p>粘贴 Obsidian Markdown，实时预览，一键复制到公众号。</p>
+  </div>
+
+  <div class="toolbar">
+    <select id="theme">
+      <option value="minimal">极简黑白</option>
+      <option value="swiss">瑞士网格</option>
+    </select>
+    <button class="primary" id="copyRich">复制排版内容</button>
+    <button id="copyHtml">复制 HTML</button>
+    <button id="clear">清空</button>
+    <button id="sample">恢复示例</button>
+  </div>
+
+  <div class="grid">
+    <section class="panel">
+      <div class="panelhead"><span>01 / 原始笔记</span><span>Markdown</span></div>
+      <textarea id="source" spellcheck="false" placeholder="从 Obsidian 复制笔记，粘贴到这里…"></textarea>
+    </section>
+    <section class="panel">
+      <div class="panelhead"><span>02 / 排版预览</span><span>公众号样式</span></div>
+      <article id="preview"></article>
+    </section>
+  </div>
+
+  <div id="status" class="status">文章仅在浏览器本地处理，不会上传或保存。支持标题、段落、加粗、列表、引用、分割线、链接，并完整保留 Obsidian 双链与图片语法。</div>
+  <div class="note">提示：复制排版内容时会自动内联样式，以提升公众号编辑器的还原度。若富文本复制不生效，可尝试“复制 HTML”后通过兼容编辑器导入。</div>
 </main>
+
 <script>
-const source=document.querySelector('#source'),preview=document.querySelector('#preview'),status=document.querySelector('#status'),theme=document.querySelector('#theme');
-const sample=`# 关于慢一点生活
+const source = document.querySelector('#source');
+const preview = document.querySelector('#preview');
+const status = document.querySelector('#status');
+const theme = document.querySelector('#theme');
+
+const sample = `# 关于慢一点生活
 
 我们总是习惯追求**效率**，却忘记了生活本身。
 
@@ -48,23 +107,176 @@ const sample=`# 关于慢一点生活
 
 > 慢下来，不是为了落后，而是为了看清方向。
 
+参考资料：[[阅读笔记]]、[[时间管理|时间观念]]、![[cover.png|300]]，以及 [OpenAI](https://openai.com)。
+
 ## 最后
 
 生活不需要每一刻都充满意义。
 
 ---
 *记录于日常*`;
-source.value=sample;
-function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-function inline(s){s=esc(s);s=s.replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/__(.+?)__/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g,'<a href="$2">$2</a>');return s}
-function convert(md){let out='',p=[],list='',q=[];const flush=()=>{if(p.length){out+='<p>'+p.map(inline).join('<br>')+'</p>';p=[]}},endList=()=>{if(list){out+=list+'</'+(list.startsWith('<ul>')?'ul':'ol')+'>';list=''}},endQ=()=>{if(q.length){out+='<blockquote><p>'+q.map(inline).join('<br>')+'</p></blockquote>';q=[]}};
-for(let line of md.replace(/\r/g,'').split('\n')){let t=line.trim();if(!t){flush();endList();endQ();continue}if(/^---+$|^\*\*\*+$|^___+$/.test(t)){flush();endList();endQ();out+='<hr>';continue}let h=t.match(/^(#{1,6})\s+(.+)$/);if(h){flush();endList();endQ();let n=h[1].length;out+='<h'+n+'>'+inline(h[2].replace(/\s+#+$/,''))+'</h'+n+'>';continue}if(/^>\s?/.test(t)){flush();endList();q.push(t.replace(/^>\s?/,''));continue}if(/^[-*+]\s+/.test(t)){flush();endQ();if(list&&!list.startsWith('<ul>'))endList();if(!list)list='<ul>';list+='<li>'+inline(t.replace(/^[-*+]\s+/,''))+'</li>';continue}if(/^\d+[.)]\s+/.test(t)){flush();endQ();if(list&&!list.startsWith('<ol>'))endList();if(!list)list='<ol>';list+='<li>'+inline(t.replace(/^\d+[.)]\s+/,''))+'</li>';continue}endList();endQ();p.push(t)}flush();endList();endQ();return out||'<p style="color:#999">预览将在这里显示</p>'}
-function render(){preview.innerHTML=convert(source.value);if(theme.value==='soft'){preview.style.background='#f7f7f5';preview.style.color='#555'}else{preview.style.background='#fff';preview.style.color='#202020'}}
-source.addEventListener('input',render);theme.addEventListener('change',render);render();
-document.querySelector('#clear').onclick=()=>{source.value='';render();status.textContent='已清空。'};
-document.querySelector('#sample').onclick=()=>{source.value=sample;render();status.textContent='已恢复示例。'};
-async function copy(html){try{await navigator.clipboard.writeText(html);status.textContent='已复制到剪贴板。'}catch(e){let t=document.createElement('textarea');t.value=html;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();status.textContent='已尝试复制，请检查剪贴板。'}}
-document.querySelector('#copyHtml').onclick=()=>copy(preview.innerHTML);
-document.querySelector('#copyRich').onclick=async()=>{try{let item=new ClipboardItem({'text/html':new Blob([preview.innerHTML],{type:'text/html'}),'text/plain':new Blob([preview.innerText],{type:'text/plain'})});await navigator.clipboard.write([item]);status.textContent='富文本已复制，切换到公众号编辑器粘贴即可。'}catch(e){copy(preview.innerHTML)}};
+
+source.value = sample;
+
+function esc(s) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function inline(s) {
+  s = esc(s);
+  return s
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/__(.+?)__/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2">$2</a>');
+}
+
+function convert(md, currentTheme) {
+  let out = '', p = [], list = '', q = [];
+  const flush = () => { if (p.length) { out += '<p>' + p.map(inline).join('<br>') + '</p>'; p = []; } };
+  const endList = () => { if (list) { out += list + '</' + (list.startsWith('<ul>') ? 'ul' : 'ol') + '>'; list = ''; } };
+  const endQ = () => { if (q.length) { out += '<blockquote><p>' + q.map(inline).join('<br>') + '</p></blockquote>'; q = []; } };
+
+  for (let line of md.replace(/\r/g, '').split('\n')) {
+    let t = line.trim();
+    if (!t) { flush(); endList(); endQ(); continue; }
+    if (/^---+$|^\*\*\*+$|^___+$/.test(t)) {
+      flush(); endList(); endQ();
+      out += currentTheme === 'swiss' ? '<div class="swiss-hr">· · ·</div>' : '<hr>';
+      continue;
+    }
+    let h = t.match(/^(#{1,6})\s+(.+)$/);
+    if (h) {
+      flush(); endList(); endQ();
+      let n = h[1].length;
+      out += '<h' + n + '>' + inline(h[2].replace(/\s+#+$/, '')) + '</h' + n + '>';
+      continue;
+    }
+    if (/^>\s?/.test(t)) { flush(); endList(); q.push(t.replace(/^>\s?/, '')); continue; }
+    if (/^[-*+]\s+/.test(t)) {
+      flush(); endQ();
+      if (list && !list.startsWith('<ul>')) endList();
+      if (!list) list = '<ul>';
+      list += '<li>' + inline(t.replace(/^[-*+]\s+/, '')) + '</li>';
+      continue;
+    }
+    if (/^\d+[.)]\s+/.test(t)) {
+      flush(); endQ();
+      if (list && !list.startsWith('<ol>')) endList();
+      if (!list) list = '<ol>';
+      list += '<li>' + inline(t.replace(/^\d+[.)]\s+/, '')) + '</li>';
+      continue;
+    }
+    endList(); endQ();
+    p.push(t);
+  }
+  flush(); endList(); endQ();
+  return out || '<p style="color:#999">预览将在这里显示</p>';
+}
+
+function render() {
+  const t = theme.value;
+  preview.className = t === 'swiss' ? 'swiss' : '';
+  preview.innerHTML = convert(source.value, t);
+}
+
+// 为复制到公众号生成带内联样式的 HTML
+function getInlinedHtml() {
+  const isSwiss = theme.value === 'swiss';
+  const clone = preview.cloneNode(true);
+  const styles = {
+    h1: isSwiss
+      ? 'font-size:28px;line-height:1.5;margin:0 0 32px;font-weight:700;letter-spacing:-0.8px;color:#111;'
+      : 'font-size:25px;line-height:1.5;margin:0 0 28px;font-weight:700;letter-spacing:-0.5px;color:#202020;',
+    h2: isSwiss
+      ? 'font-size:21px;line-height:1.55;margin:38px 0 18px;font-weight:700;padding-bottom:8px;border-bottom:1px solid #e5e5e5;color:#111;'
+      : 'font-size:20px;line-height:1.55;margin:34px 0 16px;font-weight:700;color:#202020;',
+    h3: 'font-size:17px;margin:26px 0 12px;font-weight:700;color:#202020;',
+    p: 'margin:0 0 20px;font-size:15px;line-height:1.95;color:' + (isSwiss ? '#111;' : '#202020;'),
+    blockquote: 'margin:22px 0;padding:6px 15px;border-left:3px solid #aaa;color:#777;',
+    ul: 'padding-left:23px;margin:12px 0 22px;',
+    ol: 'padding-left:23px;margin:12px 0 22px;',
+    li: 'margin:6px 0;font-size:15px;line-height:1.95;',
+    hr: 'border:0;border-top:1px solid #e5e5e5;margin:30px 0;',
+    code: 'background:#f4f4f4;padding:2px 5px;border-radius:4px;font-size:0.9em;',
+    a: 'color:inherit;text-decoration:underline;'
+  };
+
+  Object.keys(styles).forEach(tag => {
+    clone.querySelectorAll(tag).forEach(el => {
+      el.setAttribute('style', styles[tag] + (el.getAttribute('style') || ''));
+    });
+  });
+
+  clone.querySelectorAll('.swiss-hr').forEach(el => {
+    el.setAttribute('style', 'text-align:center;color:#999;letter-spacing:10px;margin:32px 0;font-size:14px;');
+  });
+
+  return `<section style="font-size:15px;line-height:1.95;color:${isSwiss ? '#111' : '#202020'};">${clone.innerHTML}</section>`;
+}
+
+// 左右同步滚动
+let syncing = false;
+function syncScroll(from, to) {
+  if (syncing) return;
+  syncing = true;
+  const maxFrom = from.scrollHeight - from.clientHeight;
+  const maxTo = to.scrollHeight - to.clientHeight;
+  if (maxFrom > 0 && maxTo > 0) {
+    to.scrollTop = (from.scrollTop / maxFrom) * maxTo;
+  }
+  requestAnimationFrame(() => { syncing = false; });
+}
+
+source.addEventListener('scroll', () => syncScroll(source, preview));
+preview.addEventListener('scroll', () => syncScroll(preview, source));
+source.addEventListener('input', render);
+theme.addEventListener('change', render);
+render();
+
+document.querySelector('#clear').onclick = () => {
+  source.value = '';
+  render();
+  status.textContent = '已清空。';
+};
+
+document.querySelector('#sample').onclick = () => {
+  source.value = sample;
+  render();
+  status.textContent = '已恢复示例。';
+};
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    status.textContent = '已复制到剪贴板。';
+  } catch (e) {
+    let t = document.createElement('textarea');
+    t.value = text;
+    document.body.appendChild(t);
+    t.select();
+    document.execCommand('copy');
+    t.remove();
+    status.textContent = '已尝试复制，请检查剪贴板。';
+  }
+}
+
+document.querySelector('#copyHtml').onclick = () => copyText(getInlinedHtml());
+
+document.querySelector('#copyRich').onclick = async () => {
+  const html = getInlinedHtml();
+  try {
+    let item = new ClipboardItem({
+      'text/html': new Blob([html], { type: 'text/html' }),
+      'text/plain': new Blob([preview.innerText], { type: 'text/plain' })
+    });
+    await navigator.clipboard.write([item]);
+    status.textContent = '富文本已复制（含内联样式），切换到公众号编辑器粘贴即可。';
+  } catch (e) {
+    copyText(html);
+  }
+};
 </script>
-</body></html>
+</body>
+</html>
