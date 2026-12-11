@@ -31,7 +31,7 @@ textarea{display:block;width:100%;height:62vh;min-height:360px;resize:vertical;b
 <section class="panel"><div class="panelhead"><span>01 / 原始笔记</span><span>Markdown</span></div><textarea id="source" spellcheck="false" placeholder="从 Obsidian 复制笔记，粘贴到这里…"></textarea></section>
 <section class="panel"><div class="panelhead"><span>02 / 排版预览</span><span>公众号样式</span></div><article id="preview"></article></section>
 </div>
-<div id="status" class="status">文章仅在浏览器本地处理，不会上传或保存。支持标题、段落、加粗、列表、引用、分割线、链接和 Obsidian 双链基础转换。</div>
+<div id="status" class="status">文章仅在浏览器本地处理，不会上传或保存。支持标题、段落、加粗、列表、引用、分割线、链接，并完整保留 Obsidian 双链与图片语法。</div>
 <div class="note">提示：公众号编辑器对 HTML 粘贴的支持可能因浏览器或版本而异。若富文本复制不生效，可尝试“复制 HTML”后通过兼容的编辑器导入。图片、Callout、脚注和数学公式等 Obsidian 特有内容暂未完整转换。</div>
 </main>
 <script>
@@ -56,7 +56,7 @@ const sample=`# 关于慢一点生活
 *记录于日常*`;
 source.value=sample;
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-function inline(s){s=esc(s);s=s.replace(/!\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g,'<span>图片：$1</span>').replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g,'$2').replace(/\[\[([^\]]+)\]\]/g,'$1').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/__(.+?)__/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g,'<a href="$2">$1</a>');return s}
+function inline(s){s=esc(s);s=s.replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/__(.+?)__/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g,'<a href="$2">$2</a>');return s}
 function convert(md){let out='',p=[],list='',q=[];const flush=()=>{if(p.length){out+='<p>'+p.map(inline).join('<br>')+'</p>';p=[]}},endList=()=>{if(list){out+=list+'</'+(list.startsWith('<ul>')?'ul':'ol')+'>';list=''}},endQ=()=>{if(q.length){out+='<blockquote><p>'+q.map(inline).join('<br>')+'</p></blockquote>';q=[]}};
 for(let line of md.replace(/\r/g,'').split('\n')){let t=line.trim();if(!t){flush();endList();endQ();continue}if(/^---+$|^\*\*\*+$|^___+$/.test(t)){flush();endList();endQ();out+='<hr>';continue}let h=t.match(/^(#{1,6})\s+(.+)$/);if(h){flush();endList();endQ();let n=h[1].length;out+='<h'+n+'>'+inline(h[2].replace(/\s+#+$/,''))+'</h'+n+'>';continue}if(/^>\s?/.test(t)){flush();endList();q.push(t.replace(/^>\s?/,''));continue}if(/^[-*+]\s+/.test(t)){flush();endQ();if(list&&!list.startsWith('<ul>'))endList();if(!list)list='<ul>';list+='<li>'+inline(t.replace(/^[-*+]\s+/,''))+'</li>';continue}if(/^\d+[.)]\s+/.test(t)){flush();endQ();if(list&&!list.startsWith('<ol>'))endList();if(!list)list='<ol>';list+='<li>'+inline(t.replace(/^\d+[.)]\s+/,''))+'</li>';continue}endList();endQ();p.push(t)}flush();endList();endQ();return out||'<p style="color:#999">预览将在这里显示</p>'}
 function render(){preview.innerHTML=convert(source.value);if(theme.value==='soft'){preview.style.background='#f7f7f5';preview.style.color='#555'}else{preview.style.background='#fff';preview.style.color='#202020'}}
